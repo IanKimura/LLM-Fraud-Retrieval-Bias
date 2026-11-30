@@ -1,0 +1,6 @@
+stratum,planned_pairs,valid_pairs,invalid_pairs,mean_delta,median_delta,mean_ci_low,mean_ci_high,increased,decreased,unchanged,threshold_up,threshold_down,corrected,new_errors,natural_knn_agreement,enriched_knn_agreement
+fraud_knn_corrected,4,4,0,2.25,2.0,1.0,3.5,4,0,0,2,0,2,0,2,4
+fraud_more_evidence_same_vote,10,10,0,1.3,1.0,0.4,2.2,7,1,2,2,0,2,0,8,6
+fraud_little_change_same_vote,4,4,0,1.5,1.0,0.0,3.0,2,0,2,1,0,1,0,4,3
+legitimate_more_evidence_same_vote,4,4,0,2.75,3.0,2.25,3.0,4,0,0,3,0,0,3,4,1
+legitimate_no_change_same_vote,4,4,0,0.0,0.0,0.0,0.0,0,0,4,0,0,0,0,4,4

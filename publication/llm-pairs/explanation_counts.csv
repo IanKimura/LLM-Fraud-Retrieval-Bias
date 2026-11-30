@@ -1,0 +1,5 @@
+,references_historical_fraud,references_historical_fraud,invokes_label_frequency,invokes_label_frequency,compares_similarity_to_fraud,compares_similarity_to_fraud,unsupported_checkable_claim,unsupported_checkable_claim
+,sum,count,sum,count,sum,count,sum,count
+condition,,,,,,,,
+2%,20,26,11,26,16,26,3,26
+natural,4,26,13,26,4,26,0,26

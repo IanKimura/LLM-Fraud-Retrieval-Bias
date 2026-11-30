@@ -1,0 +1,141 @@
+panel,label,after,before,n,metric,delta,lower,upper
+enriched,0,2% cosine,natural cosine,1000,fpr,0.0,0.0,0.0
+enriched,0,2% cosine,natural cosine,1000,strict_misleading,0.0,0.0,0.0
+enriched,0,2% cosine,natural cosine,1000,fraud_share,0.0127,0.0104,0.015050000000000001
+enriched,0,2% cosine,natural cosine,1000,mean_cosine,2.931360290713281e-07,-6.635583968968684e-07,1.4229461616595793e-06
+enriched,0,2% cosine,natural cosine,1000,min_cosine,5.560643945048405e-07,-3.6260326508858632e-06,5.027171122738624e-06
+enriched,0,2% cosine,natural cosine,1000,mean_log_distance,-7.837983463589759e-05,-0.0003131758434618244,0.00013050526133242122
+enriched,0,2% cosine,natural cosine,1000,max_log_distance,2.2181165279442818e-05,-0.0005351631201517525,0.0007300557110101407
+enriched,0,constant,natural cosine,1000,fpr,0.0,0.0,0.0
+enriched,0,constant,natural cosine,1000,strict_misleading,0.0,0.0,0.0
+enriched,0,constant,natural cosine,1000,fraud_share,0.0,0.0,0.0
+enriched,0,constant,natural cosine,1000,mean_cosine,0.0,0.0,0.0
+enriched,0,constant,natural cosine,1000,min_cosine,0.0,0.0,0.0
+enriched,0,constant,natural cosine,1000,mean_log_distance,0.0,0.0,0.0
+enriched,0,constant,natural cosine,1000,max_log_distance,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,fpr,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,strict_misleading,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,fraud_share,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,mean_cosine,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,min_cosine,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,mean_log_distance,0.0,0.0,0.0
+enriched,0,adaptive,natural cosine,1000,max_log_distance,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,fpr,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,strict_misleading,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,fraud_share,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,mean_cosine,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,min_cosine,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,mean_log_distance,0.0,0.0,0.0
+enriched,0,adaptive,constant,1000,max_log_distance,0.0,0.0,0.0
+enriched,0,adaptive,2% cosine,1000,fpr,0.0,0.0,0.0
+enriched,0,adaptive,2% cosine,1000,strict_misleading,0.0,0.0,0.0
+enriched,0,adaptive,2% cosine,1000,fraud_share,-0.0127,-0.015050000000000001,-0.0104
+enriched,0,adaptive,2% cosine,1000,mean_cosine,-2.931360290713281e-07,-1.4229461616595801e-06,6.635583968968684e-07
+enriched,0,adaptive,2% cosine,1000,min_cosine,-5.560643945048405e-07,-5.0271711227386246e-06,3.626032650885863e-06
+enriched,0,adaptive,2% cosine,1000,mean_log_distance,7.837983463589759e-05,-0.00013050526133242155,0.00031317584346182427
+enriched,0,adaptive,2% cosine,1000,max_log_distance,-2.2181165279442818e-05,-0.0007300557110101407,0.0005351631201517522
+enriched,1,2% cosine,natural cosine,1000,recall,0.102,0.083,0.121
+enriched,1,2% cosine,natural cosine,1000,strict_misleading,-0.107,-0.126,-0.088
+enriched,1,2% cosine,natural cosine,1000,fraud_share,0.15715,0.14314875,0.17125
+enriched,1,2% cosine,natural cosine,1000,mean_cosine,0.0005270212332241609,0.00043967536748205503,0.0006101427701897404
+enriched,1,2% cosine,natural cosine,1000,min_cosine,0.001748405857427791,0.001428506570798086,0.00205611202863463
+enriched,1,2% cosine,natural cosine,1000,mean_log_distance,-0.10992273030470498,-0.12572809179997066,-0.09302690546118374
+enriched,1,2% cosine,natural cosine,1000,max_log_distance,-0.2201639065544362,-0.25453307459185814,-0.18339812830774674
+enriched,1,constant,natural cosine,1000,recall,0.0,0.0,0.0
+enriched,1,constant,natural cosine,1000,strict_misleading,0.0,0.0,0.0
+enriched,1,constant,natural cosine,1000,fraud_share,0.0,0.0,0.0
+enriched,1,constant,natural cosine,1000,mean_cosine,0.0,0.0,0.0
+enriched,1,constant,natural cosine,1000,min_cosine,0.0,0.0,0.0
+enriched,1,constant,natural cosine,1000,mean_log_distance,0.0,0.0,0.0
+enriched,1,constant,natural cosine,1000,max_log_distance,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,recall,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,strict_misleading,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,fraud_share,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,mean_cosine,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,min_cosine,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,mean_log_distance,0.0,0.0,0.0
+enriched,1,adaptive,natural cosine,1000,max_log_distance,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,recall,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,strict_misleading,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,fraud_share,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,mean_cosine,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,min_cosine,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,mean_log_distance,0.0,0.0,0.0
+enriched,1,adaptive,constant,1000,max_log_distance,0.0,0.0,0.0
+enriched,1,adaptive,2% cosine,1000,recall,-0.102,-0.121,-0.083
+enriched,1,adaptive,2% cosine,1000,strict_misleading,0.107,0.088,0.126
+enriched,1,adaptive,2% cosine,1000,fraud_share,-0.15715,-0.17125,-0.14314875000000002
+enriched,1,adaptive,2% cosine,1000,mean_cosine,-0.0005270212332241609,-0.0006101427701897404,-0.00043967536748205503
+enriched,1,adaptive,2% cosine,1000,min_cosine,-0.001748405857427791,-0.00205611202863463,-0.0014285065707980863
+enriched,1,adaptive,2% cosine,1000,mean_log_distance,0.10992273030470498,0.09302690546118372,0.12572809179997066
+enriched,1,adaptive,2% cosine,1000,max_log_distance,0.2201639065544362,0.18339812830774674,0.2545330745918581
+natural,0,2% cosine,natural cosine,2943,fpr,0.0003397893306150187,0.0,0.0010193679918450561
+natural,0,2% cosine,natural cosine,2943,strict_misleading,0.0003397893306150187,0.0,0.0010193679918450561
+natural,0,2% cosine,natural cosine,2943,fraud_share,0.012725110431532452,0.011331974176010874,0.014288141352361535
+natural,0,2% cosine,natural cosine,2943,mean_cosine,2.1153665994085e-07,1.8702399276206935e-08,3.992792659435131e-07
+natural,0,2% cosine,natural cosine,2943,min_cosine,4.873893133546036e-07,-5.8229576280008204e-08,1.0145379421062478e-06
+natural,0,2% cosine,natural cosine,2943,mean_log_distance,-5.4653698633845105e-05,-0.00011757306464790409,1.3946312074298874e-05
+natural,0,2% cosine,natural cosine,2943,max_log_distance,-0.00011872973371055124,-0.0002134792344919543,-4.048341477351351e-05
+natural,0,constant,natural cosine,2943,fpr,0.0,0.0,0.0
+natural,0,constant,natural cosine,2943,strict_misleading,0.0,0.0,0.0
+natural,0,constant,natural cosine,2943,fraud_share,0.0,0.0,0.0
+natural,0,constant,natural cosine,2943,mean_cosine,0.0,0.0,0.0
+natural,0,constant,natural cosine,2943,min_cosine,0.0,0.0,0.0
+natural,0,constant,natural cosine,2943,mean_log_distance,0.0,0.0,0.0
+natural,0,constant,natural cosine,2943,max_log_distance,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,fpr,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,strict_misleading,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,fraud_share,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,mean_cosine,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,min_cosine,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,mean_log_distance,0.0,0.0,0.0
+natural,0,adaptive,natural cosine,2943,max_log_distance,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,fpr,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,strict_misleading,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,fraud_share,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,mean_cosine,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,min_cosine,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,mean_log_distance,0.0,0.0,0.0
+natural,0,adaptive,constant,2943,max_log_distance,0.0,0.0,0.0
+natural,0,adaptive,2% cosine,2943,fpr,-0.0003397893306150187,-0.0010193679918450561,0.0
+natural,0,adaptive,2% cosine,2943,strict_misleading,-0.0003397893306150187,-0.0010193679918450561,0.0
+natural,0,adaptive,2% cosine,2943,fraud_share,-0.012725110431532452,-0.014288141352361535,-0.011331974176010874
+natural,0,adaptive,2% cosine,2943,mean_cosine,-2.1153665994085e-07,-3.9927926594351317e-07,-1.8702399276207e-08
+natural,0,adaptive,2% cosine,2943,min_cosine,-4.873893133546036e-07,-1.0145379421062478e-06,5.8229576280008164e-08
+natural,0,adaptive,2% cosine,2943,mean_log_distance,5.4653698633845105e-05,-1.3946312074298886e-05,0.00011757306464790409
+natural,0,adaptive,2% cosine,2943,max_log_distance,0.00011872973371055124,4.048341477351348e-05,0.00021347923449195426
+natural,1,2% cosine,natural cosine,57,recall,0.08771929824561403,0.017543859649122806,0.17543859649122806
+natural,1,2% cosine,natural cosine,57,strict_misleading,-0.10526315789473684,-0.19298245614035087,-0.03508771929824561
+natural,1,2% cosine,natural cosine,57,fraud_share,0.16578947368421051,0.11228070175438597,0.2263377192982455
+natural,1,2% cosine,natural cosine,57,mean_cosine,0.0007202925366439706,0.0003862292478686436,0.001116050421254191
+natural,1,2% cosine,natural cosine,57,min_cosine,0.002346250312539049,0.001099527267442084,0.0038326374633882816
+natural,1,2% cosine,natural cosine,57,mean_log_distance,-0.13489133582456367,-0.21014901887850593,-0.07081263230261588
+natural,1,2% cosine,natural cosine,57,max_log_distance,-0.27576018132947205,-0.44723126628841725,-0.13570176689037236
+natural,1,constant,natural cosine,57,recall,0.0,0.0,0.0
+natural,1,constant,natural cosine,57,strict_misleading,0.0,0.0,0.0
+natural,1,constant,natural cosine,57,fraud_share,0.0,0.0,0.0
+natural,1,constant,natural cosine,57,mean_cosine,0.0,0.0,0.0
+natural,1,constant,natural cosine,57,min_cosine,0.0,0.0,0.0
+natural,1,constant,natural cosine,57,mean_log_distance,0.0,0.0,0.0
+natural,1,constant,natural cosine,57,max_log_distance,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,recall,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,strict_misleading,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,fraud_share,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,mean_cosine,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,min_cosine,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,mean_log_distance,0.0,0.0,0.0
+natural,1,adaptive,natural cosine,57,max_log_distance,0.0,0.0,0.0
+natural,1,adaptive,constant,57,recall,0.0,0.0,0.0
+natural,1,adaptive,constant,57,strict_misleading,0.0,0.0,0.0
+natural,1,adaptive,constant,57,fraud_share,0.0,0.0,0.0
+natural,1,adaptive,constant,57,mean_cosine,0.0,0.0,0.0
+natural,1,adaptive,constant,57,min_cosine,0.0,0.0,0.0
+natural,1,adaptive,constant,57,mean_log_distance,0.0,0.0,0.0
+natural,1,adaptive,constant,57,max_log_distance,0.0,0.0,0.0
+natural,1,adaptive,2% cosine,57,recall,-0.08771929824561403,-0.17543859649122806,-0.017543859649122806
+natural,1,adaptive,2% cosine,57,strict_misleading,0.10526315789473684,0.03508771929824561,0.19298245614035087
+natural,1,adaptive,2% cosine,57,fraud_share,-0.16578947368421051,-0.22633771929824562,-0.11228070175438597
+natural,1,adaptive,2% cosine,57,mean_cosine,-0.0007202925366439706,-0.001116050421254191,-0.0003862292478686438
+natural,1,adaptive,2% cosine,57,min_cosine,-0.002346250312539049,-0.003832637463388284,-0.0010995272674420849
+natural,1,adaptive,2% cosine,57,mean_log_distance,0.13489133582456367,0.07081263230261582,0.21014901887850587
+natural,1,adaptive,2% cosine,57,max_log_distance,0.27576018132947205,0.13570176689037236,0.4472312662884172

@@ -1,0 +1,21 @@
+panel,label,after,before,n,corrections,new_errors,both_correct,both_wrong
+enriched,0,2% cosine,natural cosine,1000,0,0,1000,0
+enriched,0,constant,natural cosine,1000,0,0,1000,0
+enriched,0,adaptive,natural cosine,1000,0,0,1000,0
+enriched,0,adaptive,constant,1000,0,0,1000,0
+enriched,0,adaptive,2% cosine,1000,0,0,1000,0
+enriched,1,2% cosine,natural cosine,1000,102,0,116,782
+enriched,1,constant,natural cosine,1000,0,0,116,884
+enriched,1,adaptive,natural cosine,1000,0,0,116,884
+enriched,1,adaptive,constant,1000,0,0,116,884
+enriched,1,adaptive,2% cosine,1000,0,102,116,782
+natural,0,2% cosine,natural cosine,2943,0,1,2942,0
+natural,0,constant,natural cosine,2943,0,0,2943,0
+natural,0,adaptive,natural cosine,2943,0,0,2943,0
+natural,0,adaptive,constant,2943,0,0,2943,0
+natural,0,adaptive,2% cosine,2943,1,0,2942,0
+natural,1,2% cosine,natural cosine,57,5,0,9,43
+natural,1,constant,natural cosine,57,0,0,9,48
+natural,1,adaptive,natural cosine,57,0,0,9,48
+natural,1,adaptive,constant,57,0,0,9,48
+natural,1,adaptive,2% cosine,57,0,5,9,43

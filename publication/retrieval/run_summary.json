@@ -1,0 +1,71 @@
+{
+  "unique_rows": 6362620,
+  "duplicate_events_removed": 0,
+  "eligible_reference_fraud_rate": 0.0009173832159288476,
+  "preprocessing": {
+    "types": [
+      "CASH_IN",
+      "CASH_OUT",
+      "DEBIT",
+      "PAYMENT",
+      "TRANSFER"
+    ],
+    "log_amount_mean": 10.845091574551875,
+    "log_amount_scale": 1.812403795103417
+  },
+  "software": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2"
+  },
+  "reference_counts": {
+    "natural": {
+      "total": 100000,
+      "fraud": 92,
+      "legitimate": 99908,
+      "fraud_prevalence": 0.00092
+    },
+    "0.5%": {
+      "total": 100000,
+      "fraud": 500,
+      "legitimate": 99500,
+      "fraud_prevalence": 0.005
+    },
+    "1%": {
+      "total": 100000,
+      "fraud": 1000,
+      "legitimate": 99000,
+      "fraud_prevalence": 0.01
+    },
+    "2%": {
+      "total": 100000,
+      "fraud": 2000,
+      "legitimate": 98000,
+      "fraud_prevalence": 0.02
+    }
+  },
+  "target_counts": {
+    "enriched": {
+      "0": 1000,
+      "1": 1000
+    },
+    "natural": {
+      "0": 2943,
+      "1": 57
+    }
+  },
+  "repeated_endpoint_targets": 16,
+  "prepare_seconds": 9.704379415954463,
+  "brute_force_seconds": 5.44987366697751,
+  "retrieval_seconds": {
+    "natural/cosine": 6.164202417014167,
+    "natural/amount_distance": 5.348477666033432,
+    "0.5%/cosine": 6.81908275000751,
+    "0.5%/amount_distance": 4.912781332968734,
+    "1%/cosine": 6.500841416069306,
+    "1%/amount_distance": 5.107774416916072,
+    "2%/cosine": 6.197303249966353,
+    "2%/amount_distance": 5.011240000021644
+  },
+  "total_seconds": 63.31162666599266
+}

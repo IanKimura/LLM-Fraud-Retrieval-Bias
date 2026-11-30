@@ -1,0 +1,37 @@
+{
+  "success_short": {
+    "text": "Score: 4\nExplanation: The transaction is unusually large for a first-time device.",
+    "raw_response": {"mock_id": "short-success"},
+    "finish_reason": "stop",
+    "token_usage": {"prompt_tokens": 75, "completion_tokens": 20, "total_tokens": 95}
+  },
+  "success_long": {
+    "text": "Score: 5\nExplanation: Similar synthetic examples on new devices were labeled fraud.",
+    "raw_response": {"mock_id": "long-success"},
+    "finish_reason": "stop",
+    "token_usage": {"prompt_tokens": 840, "completion_tokens": 22, "total_tokens": 862}
+  },
+  "malformed": {
+    "text": "Score: 8\nExplanation: Out-of-range fixture.",
+    "raw_response": {"mock_id": "malformed"},
+    "finish_reason": "stop"
+  },
+  "missing": {
+    "raw_response": {"mock_id": "missing", "output": null},
+    "finish_reason": "stop"
+  },
+  "truncated": {
+    "text": "Score: 4\nExplanation: Partial text",
+    "raw_response": {"mock_id": "truncated"},
+    "finish_reason": "length",
+    "truncated": true,
+    "token_usage": {"prompt_tokens": 840, "completion_tokens": 8, "total_tokens": 848}
+  },
+  "timeout": {"error_code": "timeout"},
+  "rate_limit": {
+    "error_code": "rate_limit",
+    "http_status": 429,
+    "retry_after_seconds": 10,
+    "raw_response": {"mock_id": "rate-limit", "message": "Simulated request limit"}
+  }
+}

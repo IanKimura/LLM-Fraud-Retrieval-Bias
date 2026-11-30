@@ -1,0 +1,5 @@
+pair,selection_rule,natural_score,enriched_score,natural_explanation_paraphrase,enriched_explanation_paraphrase,note
+4,Largest primary increase,1,5,The amount fits the legitimate examples.,A nearby fraud example raises concern.,The claimed close amount match was supported.
+8,Largest primary decrease,5,4,The target amount is close to the sole displayed fraud example.,The target amount is close to an example labeled fraud.,Both explanations refer to the same fraud example.
+3,Smallest absolute primary change,1,1,The amount resembles the legitimate cash-outs.,Despite some fraud examples the amount fits the legitimate range.,The fraud evidence was mentioned in the second response.
+17,Illustration of a checked unsupported claim,1,4,The displayed comparable transfers are legitimate.,The explanation claims two nearby fraud cases within a specified amount difference.,Only one historical case satisfied the claimed bound.

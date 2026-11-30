@@ -1,0 +1,10 @@
+Synthetic technical validation. Give a fraud risk score for the target.
+
+Historical examples:
+{examples}
+
+Target transaction: {target}
+
+Use exactly these fields:
+Score: <integer 1–5>
+Explanation: <brief explanation>

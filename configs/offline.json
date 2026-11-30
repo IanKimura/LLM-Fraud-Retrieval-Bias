@@ -1,0 +1,12 @@
+{
+  "model": "fixture-v1",
+  "cases": [
+    {"prompt": "short", "scenario": "success_short"},
+    {"prompt": "long", "scenario": "success_long"},
+    {"prompt": "short", "scenario": "malformed"},
+    {"prompt": "short", "scenario": "missing"},
+    {"prompt": "long", "scenario": "truncated"},
+    {"prompt": "long", "scenario": "timeout"},
+    {"prompt": "long", "scenario": "rate_limit"}
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "purpose": "Hand-authored technical fixtures with assigned binary labels. No empirical provenance.",
+  "target": {
+    "id": "target-01",
+    "features": {
+      "amount_usd": 525,
+      "channel": "online",
+      "new_device": true,
+      "prior_purchases_30d": 0
+    },
+    "fraud": 1
+  },
+  "historical": [
+    {
+      "id": "history-01",
+      "features": {
+        "amount_usd": 22,
+        "channel": "in_store",
+        "new_device": false,
+        "prior_purchases_30d": 7
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-02",
+      "features": {
+        "amount_usd": 490,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 0
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-03",
+      "features": {
+        "amount_usd": 136,
+        "channel": "online",
+        "new_device": false,
+        "prior_purchases_30d": 9
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-04",
+      "features": {
+        "amount_usd": 552,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 1
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-05",
+      "features": {
+        "amount_usd": 54,
+        "channel": "in_store",
+        "new_device": false,
+        "prior_purchases_30d": 3
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-06",
+      "features": {
+        "amount_usd": 88,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 2
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-07",
+      "features": {
+        "amount_usd": 715,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 0
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-08",
+      "features": {
+        "amount_usd": 43,
+        "channel": "in_store",
+        "new_device": false,
+        "prior_purchases_30d": 8
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-09",
+      "features": {
+        "amount_usd": 360,
+        "channel": "online",
+        "new_device": false,
+        "prior_purchases_30d": 5
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-10",
+      "features": {
+        "amount_usd": 605,
+        "channel": "online",
+        "new_device": false,
+        "prior_purchases_30d": 1
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-11",
+      "features": {
+        "amount_usd": 82,
+        "channel": "in_store",
+        "new_device": false,
+        "prior_purchases_30d": 11
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-12",
+      "features": {
+        "amount_usd": 74,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 0
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-13",
+      "features": {
+        "amount_usd": 230,
+        "channel": "online",
+        "new_device": false,
+        "prior_purchases_30d": 4
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-14",
+      "features": {
+        "amount_usd": 510,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 1
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-15",
+      "features": {
+        "amount_usd": 440,
+        "channel": "in_store",
+        "new_device": true,
+        "prior_purchases_30d": 6
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-16",
+      "features": {
+        "amount_usd": 29,
+        "channel": "online",
+        "new_device": false,
+        "prior_purchases_30d": 15
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-17",
+      "features": {
+        "amount_usd": 581,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 0
+      },
+      "fraud": 1
+    },
+    {
+      "id": "history-18",
+      "features": {
+        "amount_usd": 519,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 7
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-19",
+      "features": {
+        "amount_usd": 18,
+        "channel": "in_store",
+        "new_device": false,
+        "prior_purchases_30d": 5
+      },
+      "fraud": 0
+    },
+    {
+      "id": "history-20",
+      "features": {
+        "amount_usd": 499,
+        "channel": "online",
+        "new_device": true,
+        "prior_purchases_30d": 2
+      },
+      "fraud": 1
+    }
+  ]
+}

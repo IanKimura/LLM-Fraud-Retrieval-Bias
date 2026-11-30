@@ -1,0 +1,94 @@
+{
+  "retrieval_config": "configs/paysim_retrieval.json",
+  "odds_lift_config": "configs/paysim_odds_lift.json",
+  "private_artifact_sha256": {
+    "targets.csv.gz": "ed70f861a9c8b88000aaed55b633941387635f74bef7f1a3104172256aa4c474",
+    "reference_samples.csv.gz": "eb5898362af3bd138c4f823779bbc9edaad724fbf9e2aabb45b08b80ce5a5d0f",
+    "sample_proposal.json": "0901ac99677d1180de09b050318d61ae2a4cffe1df521daad88bfa80cc553e32",
+    "rendered_prompts.jsonl": "7fcb48edc8ed340ea5015817272f4f17f59d7d98f1013dc207f2a9ec8bacb5a9"
+  },
+  "digest_scope": "CSV files are hashed after decompression; JSON and JSONL are hashed as bytes.",
+  "llm_run": {
+    "sampling_seed": 46,
+    "bootstrap_seed": 47,
+    "bootstrap_replicates": 5000,
+    "eligibility_counts": [
+      {
+        "stratum": "fraud_knn_corrected",
+        "type": "CASH_OUT",
+        "eligible": 69,
+        "selected": 2
+      },
+      {
+        "stratum": "fraud_knn_corrected",
+        "type": "TRANSFER",
+        "eligible": 32,
+        "selected": 2
+      },
+      {
+        "stratum": "fraud_more_evidence_same_vote",
+        "type": "CASH_OUT",
+        "eligible": 44,
+        "selected": 5
+      },
+      {
+        "stratum": "fraud_more_evidence_same_vote",
+        "type": "TRANSFER",
+        "eligible": 289,
+        "selected": 5
+      },
+      {
+        "stratum": "fraud_little_change_same_vote",
+        "type": "CASH_OUT",
+        "eligible": 264,
+        "selected": 2
+      },
+      {
+        "stratum": "fraud_little_change_same_vote",
+        "type": "TRANSFER",
+        "eligible": 179,
+        "selected": 2
+      },
+      {
+        "stratum": "legitimate_more_evidence_same_vote",
+        "type": "CASH_OUT",
+        "eligible": 16,
+        "selected": 2
+      },
+      {
+        "stratum": "legitimate_more_evidence_same_vote",
+        "type": "TRANSFER",
+        "eligible": 45,
+        "selected": 2
+      },
+      {
+        "stratum": "legitimate_no_change_same_vote",
+        "type": "CASH_OUT",
+        "eligible": 237,
+        "selected": 2
+      },
+      {
+        "stratum": "legitimate_no_change_same_vote",
+        "type": "TRANSFER",
+        "eligible": 26,
+        "selected": 2
+      }
+    ],
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "medium",
+    "reasoning_format": "hidden",
+    "response_format": "text",
+    "completion_cap": 2048,
+    "fraud_threshold": 4,
+    "max_http_attempts": 60,
+    "max_retries": 8,
+    "reservation_limit": 183407,
+    "reserved_tokens_used": 158671,
+    "http_attempts": 52,
+    "elapsed_seconds": 1505.3286888599396,
+    "run_status": "completed schedule"
+  }
+}
