@@ -1,0 +1,3 @@
+transaction_type,histogram_overlap_80_bins,exact_amounts_in_both_classes,fraud_rows_at_shared_amounts,legit_only_bins,fraud_only_bins,bins_with_1_to_4_frauds,fraud_rows_above_legit_max,fraud_rows_below_legit_min
+CASH_OUT,0.5353821014698316,336,336,23,6,15,419,6
+TRANSFER,0.7612560272036375,35,117,22,0,13,0,0

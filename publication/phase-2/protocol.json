@@ -1,0 +1,19 @@
+{
+  "seed": 50,
+  "bootstrap_seed": 51,
+  "bootstrap_replicates": 2000,
+  "reference_size": 100000,
+  "enriched_fraud_share": 0.02,
+  "metric_primary_fpr": 0.001,
+  "operating_fprs": [0.0001, 0.0005, 0.001, 0.005],
+  "m": [5, 10, 20],
+  "radius_floor": [0.0001, 0.001],
+  "type_alpha": 0.5,
+  "kde_bandwidth": [0.025, 0.1, 0.25],
+  "kde_grid_step": 0.0025,
+  "logistic_c": [0.1, 1.0],
+  "boosting_leaves": [7, 15],
+  "boosting_max_iter": 100,
+  "k": 20,
+  "splits": {"reference": [1, 500], "select": [501, 550], "calibrate": [551, 575], "threshold": [576, 600], "evaluation": [601, 743]}
+}

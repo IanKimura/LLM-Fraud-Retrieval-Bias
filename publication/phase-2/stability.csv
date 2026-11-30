@@ -1,0 +1,16 @@
+reference,type,queries,unsupported,zero_legitimate_radius,zero_fraud_radius,below_floor_legitimate,below_floor_fraud
+natural,CASH_IN,23007,23007,0,0,0,0
+natural,CASH_OUT,31506,0,0,0,18,0
+natural,DEBIT,783,783,0,0,0,0
+natural,PAYMENT,33761,33761,0,0,44,0
+natural,TRANSFER,9188,0,33,0,33,0
+enriched,CASH_IN,23007,23007,0,0,0,0
+enriched,CASH_OUT,31506,0,0,0,0,0
+enriched,DEBIT,783,783,0,0,0,0
+enriched,PAYMENT,33761,33761,0,0,0,0
+enriched,TRANSFER,9188,0,33,33,33,33
+full,CASH_IN,23007,23007,0,0,21692,0
+full,CASH_OUT,31506,0,0,10,30249,10
+full,DEBIT,783,783,0,0,0,0
+full,PAYMENT,33761,33761,0,0,32835,0
+full,TRANSFER,9188,0,33,33,6994,33

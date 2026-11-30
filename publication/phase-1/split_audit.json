@@ -1,0 +1,31 @@
+{
+  "latest_window_rows": 103573,
+  "prior_individual_targets": 5000,
+  "prior_fraud_targets": 1057,
+  "latest_window_count_available_from_prior_audit": 1600,
+  "residual_rows": 98573,
+  "residual_fraud_from_prior_aggregates": 543,
+  "residual_without_endpoint_shared_with_prior_targets": 98245,
+  "observed_latest_steps": 143,
+  "steps_with_prior_individual_targets": 143,
+  "latest_rows_at_steps_without_a_prior_individual_target": 0,
+  "latest_step_range": [
+    601,
+    743
+  ],
+  "reference_if_globally_purged_against_validation_and_residual_endpoints": {
+    "natural": {
+      "rows": 80313,
+      "fraud": 71,
+      "CASH_OUT_fraud": 38,
+      "TRANSFER_fraud": 33
+    },
+    "2%": {
+      "rows": 80169,
+      "fraud": 1474,
+      "CASH_OUT_fraud": 677,
+      "TRANSFER_fraud": 797
+    }
+  },
+  "total_runtime_seconds": 10.277860749978572
+}

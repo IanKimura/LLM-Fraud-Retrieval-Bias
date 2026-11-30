@@ -1,0 +1,32 @@
+{
+  "planned": 1000,
+  "recorded": 1000,
+  "valid": 996,
+  "truncated": 4,
+  "attempts": 1001,
+  "retries": 1,
+  "billed_usd": 0.148724775,
+  "unresolved_usd": 0.0104448,
+  "total_ledger_hold_usd": 0.159169575,
+  "runtime_s": 1824.633719921112,
+  "latency_median_ms": 581.3484999816865,
+  "latency_p95_ms": 1211.7365420563146,
+  "tokens": {
+    "prompt_tokens": {
+      "total": 422765,
+      "available": 1000
+    },
+    "completion_tokens": {
+      "total": 390058,
+      "available": 1000
+    },
+    "total_tokens": {
+      "total": 812823,
+      "available": 1000
+    },
+    "reasoning_tokens": {
+      "total": 355399,
+      "available": 1000
+    }
+  }
+}

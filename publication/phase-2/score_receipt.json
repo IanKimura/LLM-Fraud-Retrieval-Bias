@@ -1,0 +1,23 @@
+{
+  "models_sha256": "4a872bc70685cda2275f9a675fb54c2639f1d6adeb75394d1ce2a5fe0144a7cd",
+  "scores_sha256": "5bfd50c4d2165238c9eefbb6d8564655baea975b100168453e73c9f5f322ce6b",
+  "seconds": 26.124090750003234,
+  "components": {
+    "natural": {
+      "cosine_seconds": 0.34500670805573463,
+      "class_conditional_seconds": 0.10380775004159659,
+      "discriminative_seconds": 0.3210618750890717
+    },
+    "enriched": {
+      "cosine_seconds": 0.363690041936934,
+      "class_conditional_seconds": 0.10849483299534768,
+      "discriminative_seconds": 0.5491719999117777
+    },
+    "full": {
+      "cosine_seconds": 9.063358874991536,
+      "class_conditional_seconds": 0.5061025000177324,
+      "discriminative_seconds": 8.065734333009459
+    }
+  },
+  "peak_rss": 1689960448
+}

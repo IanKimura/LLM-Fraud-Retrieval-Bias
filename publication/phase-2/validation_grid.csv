@@ -1,0 +1,67 @@
+reference,method,params,tp,fp,threshold,fp_budget,order
+natural,type,{},0,0,1.949535791453679,103,0
+natural,knn,{},91,69,0.05,103,0
+natural,weighted_knn,{},91,103,0.050001112955405755,103,0
+natural,relative,"{""m"": 5, ""epsilon"": 0.0001}",79,0,0.0,103,0
+natural,relative,"{""m"": 5, ""epsilon"": 0.001}",79,0,0.0,103,1
+natural,relative,"{""m"": 10, ""epsilon"": 0.0001}",51,0,0.0,103,2
+natural,relative,"{""m"": 10, ""epsilon"": 0.001}",51,0,0.0,103,3
+natural,relative,"{""m"": 20, ""epsilon"": 0.0001}",0,0,0.0,103,4
+natural,relative,"{""m"": 20, ""epsilon"": 0.001}",0,0,0.0,103,5
+natural,density,"{""m"": 5, ""epsilon"": 0.0001}",98,103,3.985658570143722,103,0
+natural,density,"{""m"": 5, ""epsilon"": 0.001}",98,103,3.9961498508277025,103,1
+natural,density,"{""m"": 10, ""epsilon"": 0.0001}",103,103,3.8952042151078854,103,2
+natural,density,"{""m"": 10, ""epsilon"": 0.001}",103,103,3.8952042151078854,103,3
+natural,density,"{""m"": 20, ""epsilon"": 0.0001}",98,103,4.05555649222793,103,4
+natural,density,"{""m"": 20, ""epsilon"": 0.001}",98,103,4.05555649222793,103,5
+natural,kde,"{""bandwidth"": 0.025}",61,103,4.066413000512357,103,0
+natural,kde,"{""bandwidth"": 0.1}",101,103,3.3128530826152724,103,1
+natural,kde,"{""bandwidth"": 0.25}",104,103,3.1200295625209318,103,2
+natural,logistic,"{""C"": 0.1}",35,103,-4.0222243305926915,103,0
+natural,logistic,"{""C"": 1.0}",26,103,-3.9124180774262984,103,1
+natural,boosting,"{""max_leaf_nodes"": 7}",86,73,-3.4267577841513854,103,0
+natural,boosting,"{""max_leaf_nodes"": 15}",87,95,-3.1696763367910714,103,1
+enriched,type,{},0,0,2.0217865370653265,103,0
+enriched,knn,{},106,67,0.5,103,0
+enriched,weighted_knn,{},114,103,0.5000000558750796,103,0
+enriched,relative,"{""m"": 5, ""epsilon"": 0.0001}",101,103,0.21479412170567258,103,0
+enriched,relative,"{""m"": 5, ""epsilon"": 0.001}",101,103,0.21479412170567258,103,1
+enriched,relative,"{""m"": 10, ""epsilon"": 0.0001}",105,103,0.013396001006452884,103,2
+enriched,relative,"{""m"": 10, ""epsilon"": 0.001}",105,103,0.013396001006452884,103,3
+enriched,relative,"{""m"": 20, ""epsilon"": 0.0001}",99,57,0.0,103,4
+enriched,relative,"{""m"": 20, ""epsilon"": 0.001}",99,57,0.0,103,5
+enriched,density,"{""m"": 5, ""epsilon"": 0.0001}",101,103,4.105786555546959,103,0
+enriched,density,"{""m"": 5, ""epsilon"": 0.001}",101,103,4.105786555546959,103,1
+enriched,density,"{""m"": 10, ""epsilon"": 0.0001}",105,103,3.9043884348477396,103,2
+enriched,density,"{""m"": 10, ""epsilon"": 0.001}",105,103,3.9043884348477396,103,3
+enriched,density,"{""m"": 20, ""epsilon"": 0.0001}",118,103,3.713966095452744,103,4
+enriched,density,"{""m"": 20, ""epsilon"": 0.001}",118,103,3.713966095452744,103,5
+enriched,kde,"{""bandwidth"": 0.025}",105,103,3.890343711953299,103,0
+enriched,kde,"{""bandwidth"": 0.1}",117,103,3.560102572193992,103,1
+enriched,kde,"{""bandwidth"": 0.25}",110,103,3.3484814961508644,103,2
+enriched,logistic,"{""C"": 0.1}",26,103,-1.0397788223379933,103,0
+enriched,logistic,"{""C"": 1.0}",26,103,-1.0512188657969412,103,1
+enriched,boosting,"{""max_leaf_nodes"": 7}",86,38,-0.4753231644414925,103,0
+enriched,boosting,"{""max_leaf_nodes"": 15}",100,62,-0.45209020417157264,103,1
+full,type,{},0,0,2.054258829326794,103,0
+full,knn,{},91,16,0.1,103,0
+full,weighted_knn,{},95,103,0.09999999978236408,103,0
+full,relative,"{""m"": 5, ""epsilon"": 0.0001}",75,0,0.0,103,0
+full,relative,"{""m"": 5, ""epsilon"": 0.001}",75,0,0.0,103,1
+full,relative,"{""m"": 10, ""epsilon"": 0.0001}",72,0,0.0,103,2
+full,relative,"{""m"": 10, ""epsilon"": 0.001}",72,0,0.0,103,3
+full,relative,"{""m"": 20, ""epsilon"": 0.0001}",73,0,0.0,103,4
+full,relative,"{""m"": 20, ""epsilon"": 0.001}",73,0,0.0,103,5
+full,density,"{""m"": 5, ""epsilon"": 0.0001}",95,103,4.5525495120079205,103,0
+full,density,"{""m"": 5, ""epsilon"": 0.001}",86,103,6.817599867247689,103,1
+full,density,"{""m"": 10, ""epsilon"": 0.0001}",115,103,3.784096477520581,103,2
+full,density,"{""m"": 10, ""epsilon"": 0.001}",91,103,5.480002166843101,103,3
+full,density,"{""m"": 20, ""epsilon"": 0.0001}",115,103,3.694290395615724,103,4
+full,density,"{""m"": 20, ""epsilon"": 0.001}",96,103,4.521642865579061,103,5
+full,kde,"{""bandwidth"": 0.025}",120,103,3.644954563315288,103,0
+full,kde,"{""bandwidth"": 0.1}",117,103,3.560365554528474,103,1
+full,kde,"{""bandwidth"": 0.25}",110,103,3.339943858542208,103,2
+full,logistic,"{""C"": 0.1}",26,103,-3.904816130406933,103,0
+full,logistic,"{""C"": 1.0}",26,103,-3.8919450266770923,103,1
+full,boosting,"{""max_leaf_nodes"": 7}",96,29,-3.794746124841861,103,0
+full,boosting,"{""max_leaf_nodes"": 15}",89,55,-3.8070238065014794,103,1

@@ -1,0 +1,9 @@
+population,type,class,reference_rows,queries,m,query_seconds,zero_radii,insufficient_queries,sort_index_bytes_estimate,brute_force_verified_queries
+full_reference,CASH_OUT,0,2138292,1000,20,0.008604333037510514,0,0,34212672,8
+full_reference,CASH_OUT,1,2790,1000,20,0.00595883303321898,0,0,44640,8
+full_reference,TRANSFER,0,501926,1000,20,0.008709875051863492,4,0,8030816,8
+full_reference,TRANSFER,1,2771,1000,20,0.005945084034465253,4,0,44336,8
+frozen_natural_100k,CASH_OUT,0,35081,1000,20,0.0066492920741438866,0,0,561296,8
+frozen_natural_100k,CASH_OUT,1,49,1000,20,0.005025374935939908,0,0,784,8
+frozen_natural_100k,TRANSFER,0,8419,1000,20,0.006419125013053417,11,0,134704,8
+frozen_natural_100k,TRANSFER,1,43,1000,20,0.0050869169645011425,0,0,688,8

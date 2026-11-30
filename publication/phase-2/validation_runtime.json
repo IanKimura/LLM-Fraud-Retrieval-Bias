@@ -1,0 +1,21 @@
+{
+  "components": {
+    "natural": {
+      "cosine_seconds": 0.6339943750062957,
+      "class_conditional_seconds": 0.27098649996332824,
+      "discriminative_seconds": 0.6631944589316845
+    },
+    "enriched": {
+      "cosine_seconds": 0.6172012079041451,
+      "class_conditional_seconds": 0.31257645902223885,
+      "discriminative_seconds": 0.8119903749320656
+    },
+    "full": {
+      "cosine_seconds": 9.173602625029162,
+      "class_conditional_seconds": 0.7147186250658706,
+      "discriminative_seconds": 17.561240749899298
+    }
+  },
+  "seconds": 37.49337679089513,
+  "peak_rss": 1708687360
+}
