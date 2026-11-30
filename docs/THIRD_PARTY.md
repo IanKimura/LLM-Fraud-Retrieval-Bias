@@ -13,3 +13,7 @@ FinFRE-RAG is cited via ACL Anthology. The publisher PDF is kept outside the pub
 The dependencies are installed separately and are not bundled. NumPy and pandas use BSD 3-Clause licenses. Matplotlib uses a PSF-derived license and includes components under compatible terms. Their upstream distributions contain the applicable notices. The optional hosted model is accessed under Groq's service and model terms. Model weights are not included. [NumPy license](https://github.com/numpy/numpy/blob/v1.26.4/LICENSE.txt) · [pandas license](https://github.com/pandas-dev/pandas/blob/v2.2.2/LICENSE) · [Matplotlib license](https://github.com/matplotlib/matplotlib/blob/v3.8.4/LICENSE/LICENSE) · [Groq terms](https://console.groq.com/docs/legal/services-agreement)
 
 No repository-wide license has been selected.
+
+## IEEE-CIS exploratory work
+
+The Kaggle competition rules allow noncommercial academic research and restrict supplying competition data to nonparticipants. The repository includes exploratory methods and high-level statistics only. No competition data, retrieved examples, or private IEEE-CIS run outputs are distributed. [Competition rules, §7](https://www.kaggle.com/competitions/ieee-fraud-detection/rules)

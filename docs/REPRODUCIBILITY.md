@@ -2,16 +2,34 @@
 
 Run the commands from the repository root. The recorded computations used CPython 3.12.4, NumPy 1.26.4, pandas 2.2.2, and Matplotlib 3.8.4. The commands below use a POSIX shell on macOS or Linux. The optional paired live runner uses POSIX file locking. Windows users can run that step under WSL.
 
-## Local setup and proposed layout
+## Completed three-phase workflow
+
+From a clean checkout, the tests and `python -m scripts.export_paysim_phases --check` require only code and curated files. All published aggregate tables and plots are already rendered at [publication](../publication/).
+
+For an independent local reconstruction, acquire the exact publisher archive and rebuild the initial retrieval results using the instructions below. Use a fresh clone or output tree. Then run:
+
+```bash
+python -m scripts.audit_paysim_class_conditional
+python -m scripts.seal_paysim_class_conditional
+python -m scripts.run_paysim_class_conditional validate
+python -m scripts.run_paysim_class_conditional score
+python -m scripts.report_paysim_class_conditional
+```
+
+Phase 2's freeze and score receipts preserve configuration, cohort and model-source hashes. Recreated compressed files can differ in container metadata. Compare provenance and numerical results before assuming byte-level portability.
+
+The historical Phase 3 replay uses the pinned local cohort and prompt manifest in `runs/paysim-phase3-proposal/` plus the original `runs/paysim-phase3-developer/spend.sqlite3`. With those private inputs, `python -m scripts.report_paysim_phase3_final --targets 200` reads the ledger and rebuilds reports locally without credentials or network access. Use a separate copy if preserving the original report directory. The [public aggregate Phase 3 release](../publication/phase-3/) verifies the reported results without this private ledger. A fresh clone cannot reproduce the exact hosted generations or row-level audit. The archived Developer planner is included for provenance; the 12,700-call design was superseded and is not a reproduction step.
+
+## Local setup
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-phase2.txt
 python -m unittest discover -s tests -v
 ```
 
-The Python standard library supplies SQLite, archive access, HTTP, and the test runner. The three direct research dependencies are pinned. Their transitive dependencies are resolved by pip. No CLI package, model weights, or paid hardware is needed. The source layout and paths are relative to the repository root.
+The Python standard library supplies SQLite, archive access, HTTP, and the test runner. The direct statistical and plotting dependencies are pinned. Their transitive dependencies are resolved by pip. No CLI package, model weights, or paid hardware is needed. The source layout and paths are relative to the repository root.
 
 ## Reproduce figures from saved LLM outputs
 

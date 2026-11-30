@@ -1,0 +1,10 @@
+{
+  "intro": "Assess fraud risk for the simulated mobile-money target using the displayed history and any supplied context. Labels: 0 legitimate, 1 fraud. Amounts are in local currency.",
+  "history_header": "History (type,amount,fraud):",
+  "target_header": "Target (type,amount): ",
+  "background": "Background: {historical:.5f}% fraud in the full eligible historical population; {sample:.5f}% in the sampled reference. These are historical rates, not deployment or target-cohort prevalence.",
+  "balanced_note": "The displayed history was deliberately balanced by class. Its fraud share does not estimate population prevalence.",
+  "ordinary_note": "The displayed history was selected by similarity. Its fraud share does not estimate population prevalence.",
+  "evidence": "Frozen statistical evidence: type log likelihood ratio {type_llr:+.3f}; amount-density log likelihood ratio {amount_llr:+.3f}; combined log evidence {combined_llr:+.3f}; validation-calibrated fraud risk {risk_pct:.4f}%. Positive log evidence favors fraud. This risk estimate was calibrated on earlier validation transactions.",
+  "output": "Return exactly two lines. Higher scores mean higher fraud risk.\nScore: <integer 1–5>\nExplanation: <one brief sentence>"
+}
