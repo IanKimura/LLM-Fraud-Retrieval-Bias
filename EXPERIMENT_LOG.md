@@ -213,3 +213,141 @@ The entries below document initial setup and feasibility checks from the convers
 - **Limitations.** Clean-copy verification used the existing Python environment, without installing dependencies from scratch. The full raw-data reproduction is documented and its historical measurements are retained in earlier entries.
 - **Saved outputs.** [Academic README](README.md), [publication copies](publication), [reproduction guide](docs/REPRODUCIBILITY.md) and [artifact boundaries](docs/ARTIFACTS.md).
 - **Conclusion.** The reviewed package is ready for local Git content review. Publication awaits the user's approval and remote URL.
+
+### E-020 · 2026-11-29 · Phase 1 split and reference distribution audit
+
+- **Objective.** Determine whether the current dataset can support new row-level evaluation and characterize historical class-conditional amount distributions.
+- **Configuration.** SHA-verified PaySim v2. Read reference steps 1–500 and the frozen historical natural sample. Audit later-window cohort membership using source row IDs, steps, and endpoints. Residual fraud support was inferred from prior aggregate and prior panel counts. No new residual label breakdowns or metrics were computed.
+- **Decisions.** D-024.
+- **Results and observations.** Steps 601–743 contain 103,573 rows, of which 5,000 were explicitly scored in the previous panels, including 1,057 frauds. That leaves 98,573 rows and 543 frauds by prior aggregate subtraction, or 98,245 rows after excluding endpoints shared with the old panels, with filtered positives unmeasured. All 143 steps were already represented. Global purging against validation and residual candidate endpoints retained 80,313 rows including 71 frauds in the old natural index and 80,169 rows including 1,474 frauds in the old 2% index. Historical frauds occur only in CASH_OUT and TRANSFER. The old natural sample has 49 and 43 respectively. Histogram overlap was 0.535 and 0.761, respectively, using 80 shared bins per type. Transfer at exactly 10 million occurred in 2,900 legitimate and 83 fraud historical rows.
+- **Unexpected behavior or failures.** The later period cannot be called temporally untouched. Rounded and capped amounts generate large ties and sharp density spikes.
+- **Limitations.** Row-level residual independence is conditional on reuse of the previously characterized time window and simulator. Histogram overlap depends on binning. The endpoint audit is a design feasibility calculation, rather than a finalized split.
+- **Saved outputs.** `runs/paysim-class-conditional-feasibility/` contains the split audit, historical count and overlap tables, density bins, and PNG/SVG figures. [Audit script](scripts/audit_paysim_class_conditional.py)
+- **Conclusion and next step.** A residual evaluation can be sealed at the row level after approval. Truly new temporal evidence requires another period.
+
+### E-021 · 2026-11-29 · Reference-only sorted-distance probe
+
+- **Objective.** Check class- and type-specific radius retrieval speed and exactness with account exclusion. No classifier scores or predictions were computed.
+- **Configuration.** NumPy sorted log-amount arrays and two-sided search. Seed 48, 1,000 historical probes per population/type/class, m=20. Compared the first eight queries in each of eight cells against brute-force eligible distances.
+- **Decisions.** D-024.
+- **Results and observations.** All 64 brute-force comparisons matched. The 8,000 sorted lookups took about 0.05 seconds after sorting, excluding I/O and brute force. No probe lacked 20 eligible neighbors in the supported cells. There were 19 zero radii across cells, including 11 legitimate TRANSFER radii in the frozen natural sample. The complete audit and plots took 10.28 seconds. All 33 existing tests passed.
+- **Unexpected behavior or failures.** Exact zero radii occurred in both TRANSFER classes on the full reference pool, confirming the need to regularize the density calculation.
+- **Limitations.** The reference-only benchmark is not a predictive experiment. Its timings omit end-to-end classifier overhead, and the unsupported types were outside this two-class probe.
+- **Saved outputs.** `runs/paysim-class-conditional-feasibility/search_probe.csv` and the aggregate plots. Reproduce with `python -m scripts.audit_paysim_class_conditional` from the project root.
+- **Conclusion and next step.** The lookup geometry is feasible on the existing Mac. Await approval before implementing any classifier or evaluating residual rows.
+
+### E-022 · 2026-11-29 · Phase 2 cohort seal, correctness and validation
+
+- **Objective.** Freeze the previously unscored cohort, verify class support, and select models, calibrators and thresholds before any residual outcomes are opened.
+- **Configuration.** D-025. The seal hashed 98,245 feature-only rows and the protocol. Training used global endpoint purging against validation and the sealed cohort. Natural and enriched references were nested 100k samples from the full eligible historical universe of 4,857,839 rows, with 85, 2,000 and 4,142 frauds respectively. All applicable comparator families were run at full reference size. Random seeds, version pins, exact settings and frozen stage digests were stored locally.
+- **Results.** Selection, calibration and threshold subsets held 504/103,708, 294/34,004 and 254/58,476 fraud/legitimate rows. False-positive budgets were 5, 29, 58 and 292. Natural factored density selected m=10 and epsilon=0.0001, with 54 TP and 58 FP on the threshold segment at the primary target. Natural tuned KNN had 46 TP and 31 FP. Validation including ingestion and all three references took 37.49 seconds and peaked at 1.59 GiB RSS.
+- **Unexpected behavior.** The synthetic integer-distance test exposed an infinity assignment into an integer array. A float cast resolved the issue before validation. All 39 final tests passed, including six new checks. The optimized cosine candidate reduction matched exhaustive reference ranking on test fixtures.
+- **Limitations.** Step segments were known from earlier validation, and deterministic tied cutoffs can underuse the FPR allowance. A frozen validation FPR cap is not a guarantee on the later window.
+- **Saved outputs.** Local ignored `runs/paysim-class-conditional/` includes the feature-only seal, reference counts and IDs, validation grids, operating points, frozen models, and runtime. [Seal](scripts/seal_paysim_class_conditional.py) · [Implementation](fraud_harness/class_conditional.py) · [Runner](scripts/run_paysim_class_conditional.py)
+- **Conclusion.** Froze the complete configuration before scoring. The subsequent phase processed only sealed features and saved score hashes before the report unsealed outcomes.
+
+### E-023 · 2026-11-29 · Same-period residual holdout classification
+
+- **Objective.** Evaluate the frozen Phase 2 models, check the type-specific hypothesis, and attribute gains to ranking, thresholds or historical coverage where the comparisons support it.
+- **Configuration.** D-025 and E-022. The report verified the seal, freeze and score hashes before opening the outcome column. Used 2,000 paired bootstrap replicates within true class, conditional on fixed references and fitted models. All 98,245 rows were included in the primary evaluation (543 fraud, 97,702 legitimate).
+- **Results.** At the 0.1% validation target, natural tuned KNN had 93 TP and 45 FP, versus 106 TP and 88 FP for natural factored density. The paired recall increase was 2.39 percentage points (95% interval 0.92–3.87) and the FPR increase was 0.044 points (0.021–0.067). Natural density AP/ROC-AUC were 0.247/0.901, versus 0.181/0.622 for tuned KNN. Enriched tuned KNN had 119 TP and 88 FP, versus 118 TP and 110 FP for enriched density. Full density had 123 TP and 115 FP, versus 106 TP and 28 FP for matched full KNN. The full KDE yielded 129 TP and 144 FP.
+- **Ablations and diagnostics.** On natural reference, density ROC-AUC was 0.758 for CASH_OUT and 0.561 for TRANSFER versus 0.500 within each type for type-only. Relative to natural tuned KNN the recall benefit was 3.30 versus 1.48 points, with a paired interaction interval of −1.14 to +4.77 points. Fixed prior offsets preserved the ranking. Calibration improved natural density log loss from 0.02642 (raw validation prior) to 0.02501. The 10-million-amount sensitivity retained the natural density recall advantage (18.60% versus 16.09%). Under the full density configuration, 37,243 legitimate-class radii fell below the floor in the supported types. The three unsupported types received neutral amount evidence.
+- **Unexpected behavior.** Natural relative radius underused the low-FPR threshold budget and had materially worse global ranking. Some methods, including full density and KDE, exceeded the validation-targeted FPR on the holdout. No scores were missing or nonfinite.
+- **Limitations.** Results are conditionally paired on a same-period residual cohort, a synthetic dataset, and frozen training pools. Bootstrap intervals treat targets within each true class as exchangeable and do not capture shared temporal shocks or reference resampling. Realized-FPR differences prevent claims of equal-FPR superiority. Amount caps can influence rankings.
+- **Runtime and saved outputs.** Feature-only scoring took 26.12 seconds and peaked at 1.57 GiB RSS. There are 840 operating-point rows, 210 ranking/calibration rows, 92 paired intervals, and eight figures in PNG and SVG under local ignored `runs/paysim-class-conditional/`. [Reporting script](scripts/report_paysim_class_conditional.py)
+- **Conclusion.** Natural density improved on natural tuned KNN by recall at the validation-targeted operating point and by global ranking, with additional false positives. It did not beat enriched tuned KNN at their shared realized FPR. Stopped without downstream LLM work.
+
+### E-024 · 2026-11-29 · Phase 3 offline prompt, score and quota preflight
+
+- **Objective.** Build and verify the proposed paired LLM prompts and size the 50-, 100-, and 200-target designs without sending requests.
+- **Configuration.** Verified Phase 2 hashes and reused its natural 100,000-row reference, canonical cosine, fitted type and amount components, (m=10) with epsilon 0.0001, calibration and frozen comparator threshold. Prepared seed-52 nested equal-class samples on supported types, excluding previous LLM targets. Rendered all five configurations for 200 candidate rows.
+- **Decisions.** D-026.
+- **Results and observations.** All 1,000 prompts passed field-schema checks. Historical IDs were identical within A/E and B/C/D, and selected sets excluded target and shared endpoints. The type, amount, and combined evidence reproduced frozen Phase 2 scores. Prompt lengths ranged from 700–1,394 bytes. The rendered manifest had consistent SHA-256 across reruns. All 42 tests passed, including three Phase 3 tests. The 50-target A/C/D replacement design needs 150 calls, 17 retry slots, 568,948 reserved tokens across four fresh quota periods, and 77–84 aggregate paced minutes. With all five it needs 250 calls, 28 retry slots, 946,530 reserved tokens across six periods, and 128–139 aggregate paced minutes. Detailed schedules for 100 and 200 are saved.
+- **Quota and limitations.** The Console verified Free and organization limits 30 RPM, 1,000 RPD, 8,000 TPM and 200,000 TPD. The activity display may lag and did not establish current available day-token headroom. Actual token estimates use 52 earlier calls (median 0.477 input tokens per byte, mean 302.5 completion including 268.4 reasoning); expanded prompts may behave differently. Conservative budgets do not credit caching and allow no more than 180,000 reserved tokens per confirmed fresh quota period.
+- **Saved outputs.** `runs/paysim-phase3-proposal/` contains private score/target metadata, the JSONL prompts and six scheduled budget designs with checksums. [Prompt configuration](configs/paysim_phase3_prompts.json) · [Planner](scripts/plan_paysim_phase3.py)
+- **Conclusion.** Recommend A/C/D at 50 targets if four fresh quota periods are available. Await approval. No live API requests, spending, commit, or push occurred.
+
+### E-025 · 2026-11-29 · Phase 3 launch preflight and checkpoint
+
+- **Objective.** Verify the approved cohort, prompt provenance, resume protections, and Free headroom before period one.
+- **Configuration.** D-027. The saved 50-target schedule divides into 45/45/45/15 planned calls and 5/5/5/2 reserved retries. Period ceilings are 170,253/170,274/170,280/58,141 tokens. Verified Console Free status and the documented 200,000-token and 1,000-request daily caps.
+- **Results and observations.** All approved hashes matched. The runner matched the class split, prompt field allowlist, and C/D historical IDs. The approved validator and two new execution safeguards passed; all 44 tests passed. The earlier 34,197-token run finished at 00:41 UTC on November 30 (16:41 PST November 29). The read-only preflight was also on November 30 UTC. The Console did not expose a current daily remaining-token counter. The conservative estimate from that run alone was 165,803 tokens, short of period one's 170,253. The missing/insufficient-headroom guard stopped before key access.
+- **Saved outputs.** [Runner](scripts/run_paysim_phase3.py) · [Execution tests](tests/test_run_paysim_phase3.py) · [Resume instructions](RESEARCH_PLAN.md#phase-3-execution-checkpoint). Local status was 0/150 responses, zero attempts, zero spending, with all four periods pending.
+- **Conclusion.** Await verified fresh-period headroom. There are no inference outcomes to analyze or plot. No commit or push occurred.
+
+### E-026 · 2026-11-29 · Phase 3 offline quota repacking check
+
+- **Objective and configuration.** Check D-028 alternatives by loading the pinned frozen schedule with the existing runner's offline loader and summing contiguous groups of three. Charge 3,696 tokens per retry, the maximum frozen per-call reservation.
+- **Results.** The 150 planned reservations sum to 506,116 tokens. Adding all 17 retry slots gives 568,948. The five-target prefix with two retries requires 57,981 tokens. The 17/17/16 repack retains all targets and retries and fits three fully available 200,000-token periods.
+- **Limitations and next step.** This is a local reservation calculation. Current daily quota headroom and completion-reservation credits were not verified. No live requests, response files, or schedule changes. See D-028 for the proposed execution choices.
+
+### E-027 · 2026-11-29 · Developer spending feasibility and offline checks
+
+- **Objective and configuration.** Price the expanded design before inference using public on-demand prices, old rendered prompt statistics, and the prior 52 calls. Use an illustrative 10% retry allowance and charge retries at the same upper bound as initial calls.
+- **Results.** Estimated no-retry total $1.83135. The illustrative 1,700-input-token scenario reaches $11.58848 with retries and maximum completions. The documented context-bound reservation reaches $163.147776. Neither proves actual usage. The 1,700-token estimate is not a verified provider bound.
+- **Checkpoint.** No Phase 3 requests or results. The ledger was exercised offline for atomic concurrent reservations, duplicate IDs, restart persistence, and reconciliation. Actual project limits, account-to-key binding and a paid execution schedule remain to be verified.
+
+### E-028 · 2026-11-29 · Staged Developer freeze and mocked paid transport
+
+- **Configuration.** D-030. Rendered 10,000 unique target–condition prompts offline against the sealed reference and scores. Checked the original 50 prompts byte-for-byte across all five conditions. The four frozen stages schedule 3,500 / 6,500 / 1,500 / 1,200 calls.
+- **Results.** Estimated stage charges before retries are $0.4511 / $0.8375 / $0.3869 / $0.1548. Worst-case independent stage charges under the documented context input bound, assuming every attempt retries once, are $73.1136 / $135.7824 / $62.6688 / $25.0675. Initial benchmark estimates are $0.00645 expected and $1.04448 at that bound with one retry per request. Runtime budgets are prospective.
+- **Verification.** The mocked HTTP suite exercises success reconciliation, 429 and timeout retries, missing usage, concurrent duplicate claims, restart checkpoints, cap exhaustion and incomplete group behavior. Frozen private files and the future spend database are stored under `runs/paysim-phase3-developer/`.
+- **Limitations and next step.** No local Harmony encoding was installed, and no live HTTP calls were sent. Current project settings and actual paid billing are unverified. Await approval and verify project headroom before the first ten frozen groups.
+
+### E-029 · 2026-11-29 · Authorized Developer benchmark preflight
+
+- **Scope.** D-030. The user authorized only the first ten complete Stage 1 target groups, after verification of execution-key project binding, model permissions, and current headroom.
+- **Checks.** The loaded execution key matched the masked key entry under Default Project without revealing it. The Console showed no project-specific rate overrides. Public Developer model prices and limits matched the configured rates. The authenticated non-inference Models endpoint returned HTTP 403 with a non-JSON response and no quota headers, so it did not verify model access or current headroom. The cause of the denial was not established.
+- **Checkpoint.** No inference sent. Zero successful responses, retries, committed spend, or unknown billing outcomes. All ten frozen groups remain pending. Resume only after verifying both model permissions and sufficient current headroom using the execution key's project.
+- **Pacing option.** After benchmark review, consider a shared rolling 60-second RPM/TPM limiter that preserves serialized frozen request order, checkpoints reservations, respects 429 cooldowns and uses a provider-validated admission bound plus a margin for unrelated traffic. Do not apply the context maximum as a per-request throughput forecast or infer an admission bound from observed mean usage. No pacing changes were applied.
+
+### E-030 · Groq Models preflight diagnosis
+
+- **Configuration.** Authenticated metadata GET at the documented Models URL. Compared the default urllib client, Accept alone, and the existing Chat Completions adapter's descriptive User-Agent, holding the credential and transport fixed.
+- **Results.** Default and Accept-only returned 403, `Server: cloudflare`, with plain-text `error code: 1010`. The existing User-Agent alone produced 200. The matched request listed both GPT-OSS models active and returned Groq region/request metadata, with no rate-limit headers. The loaded Default Project key was accepted for metadata after the upgrade.
+- **Limitations and next step.** Cloudflare blocked the default client signature. Metadata does not prove live Chat Completions admission or expose current TPM/RPD balances. Proposed first frozen E request only, in the existing group and ledger, pending explicit approval. No inference sent.
+
+### E-031 · Simplified Phase 3 diagnostic and initial execution
+
+- **Configuration.** D-031. First frozen original-50 request, configuration C, seed 42, GPT-OSS-20B, on-demand, medium reasoning, 2,048-token cap. The approved 200-target manifest is derived from the existing nested schedules and pinned inputs. The expanded Developer artifacts remain archived.
+- **Diagnostic.** Valid HTTP 200. Prompt 434, completion 442, total 876 tokens. Calculated charge $0.00016515 and API latency 654 ms. Returned remaining requests 77,742 and minute tokens 249,368, sufficient for the authorized serial continuation.
+- **Observed failure and response.** A billed C response in target group 43 used the full 2,048 completion tokens and returned no score. It remains a missing score. Resume skips completed attempts and proceeds past fully attempted groups containing reconciled truncations without retrying or changing settings. Unresolved transport or billing stops and the diagnostic requirements remain unchanged.
+- **First 50-target checkpoint.** 250 completed HTTP attempts with zero retries. Valid scores 249/250 (99.6%); one truncation. Input 105,955; completion 94,217 (85,601 reasoning); total 200,172. Calculated charge $0.036211725 with no unresolved spend. Runtime 464.36 seconds, median API latency 555 ms, p95 1,389 ms. Continued to the 200-target scope on these technical grounds alone. Outputs are saved in `runs/paysim-phase3-developer/final-report-50/`.
+
+### E-032 · Simplified Phase 3 completed on the frozen 200-target cohort
+
+- **Coverage and usage.** All 1,000 planned slots returned HTTP 200 responses, from 1,001 attempts. One timeout was retried successfully and retains a $0.0104448 unresolved reservation. There were 996 valid scores and four billed truncations, all under C (three fraud, one legitimate), with no content retries. Reported tokens were 422,765 input and 390,058 completion, including 355,399 reasoning tokens, for 812,823 total. Known usage-derived charge $0.148724775. Total ledger commitment $0.159169575. Elapsed execution 1,824.63 seconds including recovery, median HTTP latency 581 ms, p95 1,212 ms.
+- **Primary inference.** In 196 complete C/D pairs, D corrected 11 fraud misses, introduced one fraud miss and one false positive, and increased scores for 68, decreased 20, and left 108 unchanged. Recall change +10.31 pp (95% paired interval +4.12 to +17.53), FPR +1.01 pp (0 to +3.03), balanced accuracy +4.65 pp (+1.08 to +8.25), ROC-AUC +0.0622 (−0.0069 to +0.1321). Mean score change +0.362, median 0. This evaluates the common valid pairs and does not impute truncated responses.
+- **Statistical comparator.** D and E each reached 64.5% balanced accuracy, equal to the frozen statistical classifier at their fixed thresholds. D recovered four fraud cases missed by the statistical classifier, missed three fraud cases it caught, and introduced one false positive. Statistical ROC-AUC was 0.8269 against D's 0.71985 and E's 0.72905. The evidence improved the evidence-free LLM comparison while the supplied classifier retained stronger ranking.
+- **Outputs and limitations.** Predictions, attempts, technical summary, paired outcomes and intervals, explanation examples, and PNG/SVG figures are in `runs/paysim-phase3-developer/final-report-200/`. Reproduce with `python -m scripts.report_paysim_phase3_final --targets 200`. Findings pertain to this single model, fixed threshold, two PaySim types and stratified sample from a previously assessed period. Generated explanations are observable responses. No additional experiments were launched.
+
+### E-033 · 2026-11-29 · IEEE-CIS access check and offline smoke run
+
+- **Objective.** Prepare D-032 and check official access. No file or configured Kaggle credential was found. Kaggle requested sign-in and rules acceptance. Real-data audit, validation diagnostics, illustrations, figures and performance measurements are pending.
+- **Technical verification.** A 12,000-row synthetic ZIP tested column selection, splitting, feature audit, retrieval, private illustration IDs, and PNG/SVG generation. Measured 0.80 seconds and 143 MiB peak RSS. Synthetic outputs are isolated in `runs/ieee-cis-synthetic-smoke/`. No paid or live inference was made.
+- **Next step.** Obtain the training transaction file via Kaggle and run the documented audit. Evaluate class support, geometry, and leakage before committing to a full contrastive design.
+
+### E-034 · 2026-11-29 · IEEE-CIS real-data audit and PaySim comparison
+
+- **Configuration.** SHA-256 matched the official download to the ignored project CSV. Use chronological history/validation/reserve rows 354,324/118,108/118,108. History fraud 11,988 (3.383%) and validation fraud 4,611 (3.904%). The reserve did not contribute to diagnosis or selection. Run natural and supplemental validation geometry, then 5,000 frozen validation targets × six 100,000-row references × four nested neighborhood sizes. Reuse previously recorded PaySim summaries and frozen neighbor IDs.
+- **Results.** Natural k=20 fraud-target strict misleading rates of 88.6% for IEEE-CIS and 88.3% for PaySim in balanced panels. IEEE-CIS fell to 75.1% at 10% reference prevalence, with 0.8% strict misleading majorities for legitimate targets. All 500 geometry targets supported ten distinct pairs after backoff, but only 109 of 5,000 pairs met the proximity rule. Exact cross-time duplicates and proxy matches show that chronology alone cannot ensure independence.
+- **Resources and verification.** Audit 16.22 s / 580 MiB peak RSS, matrix 73.78 s / 477 MiB, geometry comparison 4.67 s / 490 MiB. 55 tests passed, and matrix keys, reference sizes and reference-target ID disjointness were checked. No external inference or data transfer.
+- **Outputs and limits.** `runs/ieee-cis-feasibility/`, `runs/ieee-cis-comparison/`, and `IEEE_CIS_FEASIBILITY.md`. Different references, features, filters, and cohorts prevent attribution to feature count alone. The rank pairing probe does not rule out a better matching method. See D-033.
+
+### E-035 · 2026-11-30 · Shared-pool proximity matching on IEEE-CIS validation
+
+- **Configuration.** Same 400 natural and 100 extra-fraud targets and same pool as E-034, original .1 standardized proximity gate and observed category matches. Compare equal-rank pairing and disjoint greedy cross-rank pairing at depths 10, 25, 50 without expanding candidate pools.
+- **Results.** At depth 10 natural coverage 35/400 → 71/400 and supplementary coverage 15/100 → 22/100. Natural fraud coverage 1/16 → 2/16 with no further gain at depths 25 or 50. At depth 50, 39/100 supplemental targets covered but the pair-member target-distance 90th percentile rose from 0.0350 to 0.2410, relative to depth 10 proximity matching.
+- **Verification.** Depth-10 rank pair counts reproduced row-by-row. Audit 6.94 seconds and 460 MiB peak RSS. All 58 tests passed. Outputs under runs/ieee-cis-proximity. No held-out evaluation, inference or external transfer. See D-034.
+
+### E-036 · 2026-11-30 · Read-only PaySim checkpoint reconstruction
+
+- **Objective.** Verify the existing three-phase research state for D-035 without rerunning completed experiments.
+- **Evidence.** Phase 2 matched 10 persisted archive, prior-panel, seal, model, score, reference and source hashes. The Phase 3 loader verified frozen inputs. A read-only ledger query and saved prediction comparison confirmed 1,001 attempts, 1,000 final slots, 996 valid scores, and four truncations. All 58 tests passed.
+- **Limitations.** The publication package predates later phases. The working tree includes untracked implementations and ignored local outputs, and some derived artifacts lack historic hashes. No required local artifact was found missing in the audited inventory. No experiments were run or regenerated. See the [research summary](PAYSIM_RESEARCH_SUMMARY.md).
+
+### E-037 · 2026-11-30 · Pre-publication verification
+
+- **Objective.** Review the completed PaySim release candidate under D-036.
+- **Verification.** All 50 new artifacts matched their saved sources byte-for-byte. Key published claims matched aggregate tables. The dataset-free candidate tree passed all 58 tests and the checksum check. The remote and local Git roots differ. See [publication review](docs/PUBLICATION_REVIEW.md).
+- **Status.** No private outputs redistributed, no experiments rerun, and no changes staged, committed or pushed.
