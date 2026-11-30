@@ -2,7 +2,7 @@
 
 **An Empirical Extension of FinFRE-RAG**
 
-UCLA STAT 425 · LLMs and Agents
+UCLA STAT 425 ·
 
 ## Abstract
 
